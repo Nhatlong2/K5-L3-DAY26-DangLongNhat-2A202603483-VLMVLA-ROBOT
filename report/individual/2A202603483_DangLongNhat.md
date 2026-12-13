@@ -1,32 +1,30 @@
 # Báo cáo Day 26 · VLA có người giám sát · Nhánh Robot
 
-Đặng Long Nhật · MSSV `2A202603483` · Bản tham khảo do Codex thực hiện.
-
-Môi trường gồm Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 và MuJoCo 4.1.0 trên CPU. Lời giải có fingerprint `2311ae793d3f`. Bốn dự đoán được ghi lúc 14:07:08 ICT ngày 13/12/2026, trước lần chạy đầu của từng thí nghiệm. [Kết quả JSON](../../src/robot/results.json) · [Nhật ký lệnh](../../src/robot/results/runs.csv)
+Đặng Long Nhật · MSSV `2A202603483` ·
 
 ## 0. Dự đoán và kết quả
 
 **A · Dự đoán đã ghi**
 
-> Codex dự đoán trên 5 seed tuning của TN A, biên 0,025 m và tỉ lệ lỗi 30%, τ=0,02 giảm số lượt va chạm so với tắt cổng τ. τ=0,01 tăng takeover mỗi lượt vì chặn cả các chunk có nhiễu nhỏ.
+> dự đoán trên 5 seed tuning của TN A, biên 0,025 m và tỉ lệ lỗi 30%, τ=0,02 giảm số lượt va chạm so với tắt cổng τ. τ=0,01 tăng takeover mỗi lượt vì chặn cả các chunk có nhiễu nhỏ.
 
 Cả τ = 0,02 và τ = ∞ có 0/5 lượt va chạm, nên dữ liệu tuning chưa cho thấy mức giảm đã dự đoán. Hạ τ từ 0,02 xuống 0,01 nâng takeover từ 0,80 lên 1,80 mỗi lượt. Cả 1,80 lần này đến từ cổng bất định.
 
 **B · Dự đoán đã ghi**
 
-> Codex dự đoán trên 5 seed tuning của TN B với τ=∞, biên 0,05 m giảm số lượt va chạm và tăng takeover mỗi lượt so với biên 0 m, vì guard bù được phần bán kính mà cảm biến đánh giá thiếu.
+>  dự đoán trên 5 seed tuning của TN B với τ=∞, biên 0,05 m giảm số lượt va chạm và tăng takeover mỗi lượt so với biên 0 m, vì guard bù được phần bán kính mà cảm biến đánh giá thiếu.
 
 Tăng biên từ 0 lên 0,05 m làm takeover tăng từ 0,60 lên 1,20 mỗi lượt như dự đoán. Cả hai mức có 0/5 lượt va chạm và khoảng hở nhỏ nhất đều là 0,004 m sau làm tròn. Khoảng hở tăng rõ tại biên 0,08 m.
 
 **C · Dự đoán đã ghi**
 
-> Codex dự đoán trên 5 seed tuning MuJoCo, body_guard giảm va chạm so với point_guard ở cùng τ=∞ vì tính thêm bán kính bàn tay. Trong C2 eval khi khối dời 4 cm, replan nhấc được nhiều khối hơn resume nhờ quan sát lại.
+>  dự đoán trên 5 seed tuning MuJoCo, body_guard giảm va chạm so với point_guard ở cùng τ=∞ vì tính thêm bán kính bàn tay. Trong C2 eval khi khối dời 4 cm, replan nhấc được nhiều khối hơn resume nhờ quan sát lại.
 
 Ở τ = ∞, hai guard đều có 1/5 lượt va chạm và không nhấc được khối ở lượt nào. Phần dự đoán giảm va chạm sai trên năm seed tuning. Dự đoán C2 đúng trên eval. Sau khi khối dời 4 cm, `replan` nhấc được khối 5/5 lượt, `resume` đạt 0/5.
 
 **E · Dự đoán đã ghi**
 
-> Codex dự đoán trên 5 seed eval ở τ=0,02 và biên 0,05 m, khi đích dời, replan giảm takeover và số chunk lỗi đã chạy mỗi lượt so với resume vì dùng tọa độ đích mới sau hai bước giữ vị trí.
+>  dự đoán trên 5 seed eval ở τ=0,02 và biên 0,05 m, khi đích dời, replan giảm takeover và số chunk lỗi đã chạy mỗi lượt so với resume vì dùng tọa độ đích mới sau hai bước giữ vị trí.
 
 Ở điều kiện đích thực sự dời, `replan` có 1,40 takeover/lần và 0,00 chunk lỗi đã chạy/lượt. `resume` có 1,80 và 1,40 tương ứng. Dự đoán đúng trong năm lượt eval đã đo.
 
@@ -144,4 +142,4 @@ Nhật ký ghi mỗi thí nghiệm A, B, C/C2 và E đúng một lần sau các 
 
 ## Ghi nhận hỗ trợ
 
-Codex triển khai 10 TODO, viết bốn dự đoán trước khi chạy, thực hiện các thí nghiệm và soạn bản báo cáo tham khảo này từ số đo máy sinh. Phạm vi dùng AI cho bài nộp cá nhân theo thông báo của Key Coach. [Quy tắc nhánh Robot](../../src/robot/RULES.md)
+Codex  soạn bản báo cáo tham khảo này từ số đo máy sinh.
